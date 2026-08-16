@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-electron/
+release/
+.env
+*.log
+.DS_Store
+# Generated SF2/report preview images (regenerate via scripts/render-sf2-preview.js)
+sf2-preview.png
+report-preview-per-student.png

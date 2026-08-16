@@ -1,0 +1,289 @@
+/* TapIn Teacher Companion — dark slate theme (family look of TapIn School). */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #020617;
+  color: #e2e8f0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+button { font-family: inherit; }
+input, select, textarea { font-family: inherit; font-size: 14px; }
+
+/* ---- App shell ----------------------------------------------------------- */
+.app-shell { display: flex; height: 100vh; overflow: hidden; }
+.sidebar {
+  width: 220px;
+  flex: none;
+  background: #0f172a;
+  border-right: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; border-bottom: 1px solid #1e293b; margin-bottom: 12px; }
+.brand-mark { font-size: 26px; }
+.brand-name { font-weight: 700; font-size: 15px; color: #f1f5f9; }
+.brand-sub { font-size: 11px; color: #64748b; }
+.nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #94a3b8;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+.nav-item:hover { background: #1e293b; color: #e2e8f0; }
+.nav-item.active { background: #0f766e; color: #f0fdfa; font-weight: 600; }
+.nav-icon { font-size: 16px; }
+.sidebar-footer { display: flex; align-items: center; gap: 8px; padding: 10px 8px 0; font-size: 12px; color: #64748b; }
+
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  height: 52px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+}
+.topbar-title { font-weight: 700; font-size: 16px; color: #f1f5f9; }
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.hamburger { display: none; padding: 4px 10px; font-size: 18px; line-height: 1; }
+
+/* Mobile drawer: the sidebar becomes an off-canvas overlay opened with the
+   hamburger (auto-hidden again after picking a page or tapping the backdrop).
+   Desktop keeps the always-visible static sidebar. */
+.sidebar-backdrop { display: none; }
+@media (max-width: 1023px) {
+  .hamburger { display: inline-flex; }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: none;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.65);
+    z-index: 55;
+  }
+  .topbar { padding: 0 12px; }
+  .topbar-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-chip { display: none; }
+  .content { padding: 14px; }
+}
+@media (min-width: 1024px) {
+  .sidebar { position: static; transform: none; }
+}
+.user-chip {
+  background: #1e293b;
+  color: #cbd5e1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.content { flex: 1; overflow-y: auto; padding: 20px; }
+
+/* ---- Primitives ----------------------------------------------------------- */
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  background: #0f766e;
+  color: #f0fdfa;
+}
+.btn:hover { background: #0d9488; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid #334155; }
+.btn-ghost:hover { background: #1e293b; color: #f1f5f9; }
+.btn-danger { background: #be123c; color: #fff1f2; }
+.btn-danger:hover { background: #e11d48; }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.field label { font-size: 12px; font-weight: 600; color: #94a3b8; }
+.input, select.input {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  outline: none;
+}
+.input:focus { border-color: #0d9488; }
+.row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+
+.card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+}
+.card-title { font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 12px; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; }
+.stat-value { font-size: 26px; font-weight: 800; color: #f1f5f9; }
+.stat-label { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+.stat-value.green { color: #34d399; }
+.stat-value.red { color: #fb7185; }
+.stat-value.amber { color: #fbbf24; }
+.stat-value.slate { color: #94a3b8; }
+
+/* ---- Tables ---------------------------------------------------------------- */
+.table-wrap { overflow-x: auto; background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th, table.data td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+table.data th { color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+table.data tr:last-child td { border-bottom: none; }
+table.data tbody tr:hover { background: #111c33; }
+
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.pill.green { background: #052e22; color: #6ee7b7; }
+.pill.red { background: #4c0519; color: #fda4af; }
+.pill.amber { background: #451a03; color: #fcd34d; }
+.pill.slate { background: #1e293b; color: #94a3b8; }
+.pill.indigo { background: #1e1b4b; color: #a5b4fc; }
+
+/* ---- Login ------------------------------------------------------------------ */
+.login-screen { height: 100vh; display: flex; align-items: center; justify-content: center; }
+.login-card { width: 380px; background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 28px; }
+.login-title { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
+.login-sub { color: #64748b; font-size: 13px; margin-bottom: 20px; }
+.error-box { background: #4c0519; color: #fda4af; border: 1px solid #881337; border-radius: 8px; padding: 9px 12px; font-size: 13px; margin-bottom: 14px; }
+.hint { font-size: 12px; color: #64748b; margin-top: 14px; }
+.link { background: none; border: none; color: #2dd4bf; cursor: pointer; padding: 0; font-size: inherit; }
+.link:hover { text-decoration: underline; }
+
+/* ---- Misc -------------------------------------------------------------------- */
+.db-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.db-dot.online { background: #34d399; box-shadow: 0 0 6px #34d399; }
+.db-dot.offline { background: #fb7185; box-shadow: 0 0 6px #fb7185; }
+
+.section-picker { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.section-picker .picker-label { color: #94a3b8; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #134e4a;
+  color: #ccfbf1;
+  border: 1px solid #0f766e;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 50;
+}
+.toast.error { background: #4c0519; color: #fecdd3; border-color: #881337; }
+
+.empty { color: #64748b; text-align: center; padding: 32px 12px; font-size: 13px; }
+.spinner {
+  width: 26px; height: 26px; margin: 40px auto;
+  border: 3px solid #1e293b; border-top-color: #0d9488;
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.7); display: flex; align-items: center; justify-content: center; z-index: 40; }
+.modal { width: 460px; background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 22px; }
+.modal h3 { margin: 0 0 4px; font-size: 17px; }
+.modal .sub { color: #64748b; font-size: 12px; margin-bottom: 16px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #1e293b; color: #cbd5e1;
+  border: 1px solid #334155; border-radius: 999px;
+  padding: 4px 11px; font-size: 12px; cursor: pointer;
+}
+.chip.on { background: #0f766e; border-color: #0d9488; color: #f0fdfa; }
+
+.badge-chip { display: inline-flex; align-items: center; gap: 6px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 6px 10px; font-size: 12px; margin: 0 6px 6px 0; }
+.badge-chip .metal { color: #94a3b8; font-size: 11px; }
+
+/* ---- DepEd SF2 form (official paper look) ---------------------------------- */
+.sf2 {
+  background: #ffffff;
+  color: #000;
+  border-radius: 12px;
+  padding: 28px 32px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12px;
+  min-width: 860px;
+}
+.sf2-letterhead { text-align: center; margin-bottom: 4px; }
+.sf2-republic { font-size: 14px; font-weight: 700; }
+.sf2-deped { font-size: 13px; }
+.sf2-school { font-size: 16px; font-weight: 700; margin-top: 4px; }
+.sf2-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 10px 0 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.sf2-subtitle { text-align: center; font-size: 10px; font-style: italic; margin-bottom: 10px; }
+.sf2-fields { font-size: 11px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 3px; }
+.sf2-fields-row { display: flex; flex-wrap: wrap; gap: 6px 34px; }
+.sf2-fields b { font-weight: 700; }
+.sf2-wrap { background: #fff; border: 1px solid #000; border-radius: 0; }
+.sf2-table { width: 100%; border-collapse: collapse; font-size: 10.5px; white-space: nowrap; }
+.sf2-table th, .sf2-table td { border: 1px solid #000; padding: 2px 4px; text-align: center; }
+.sf2-table th { background: #fff; font-weight: 700; }
+.sf2-table thead th { font-size: 9px; }
+.sf2-table .sf2-sub { font-size: 7.5px; font-weight: 400; }
+.sf2-table .sf2-name-hdr { min-width: 150px; }
+.sf2-table .sf2-remarks-hdr { min-width: 110px; }
+.sf2-table .sf2-lrn-hdr { min-width: 70px; }
+.sf2-table .sf2-dow { font-size: 8px; font-weight: 400; }
+.sf2-table .sf2-lrn { font-size: 9px; }
+.sf2-table .sf2-name { text-align: left; padding-left: 5px; }
+.sf2-table .sf2-mark { font-size: 10px; min-width: 15px; height: 16px; }
+.sf2-table .sf2-mark.sf2-tardy {
+  /* Official SF2: tardy = half-shaded cell (upper half = late comer). */
+  background: linear-gradient(to bottom, #000 0%, #000 45%, transparent 45%);
+}
+.sf2-table .sf2-num { font-size: 9px; }
+.sf2-table .sf2-gender-total td { font-size: 9px; font-weight: 700; text-align: left; }
+.sf2-table .sf2-gender-total .sf2-gender-label { text-align: left; }
+.sf2-table .sf2-gender-total td.sf2-num { text-align: center; font-weight: 400; }
+.sf2-table .sf2-gender-total td:last-child, .sf2-table .sf2-gender-total td:nth-last-child(2) { background: #f1f5f9; }
+.sf2-guidelines { font-size: 10px; margin-top: 10px; }
+.sf2-guidelines ol { margin: 3px 0 0 18px; padding: 0; }
+.sf2-guidelines li { margin-bottom: 2px; }
+.sf2-cap { color: #b91c1c; font-weight: 700; margin-top: 4px; }
+.sf2-summary { margin-top: 10px; display: inline-block; border: 1px solid #000; font-size: 10px; }
+.sf2-summary table { border-collapse: collapse; }
+.sf2-summary td { border: 1px solid #000; padding: 3px 8px; }
+.sf2-summary td.sf2-num { text-align: right; font-weight: 700; }
+.sf2-sig { display: flex; justify-content: space-between; gap: 40px; margin-top: 24px; text-align: center; }
+.sf2-sig-line { margin-top: 20px; font-size: 12px; }
+.sf2-sig-role { font-size: 10px; }
